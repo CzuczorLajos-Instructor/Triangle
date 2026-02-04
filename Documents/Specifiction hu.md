@@ -40,7 +40,7 @@ Készítsd el az alábbi osztálydefiníciókat!
    említett két hibaeset jelzésére
    
    - gondolkodj el azon, hogy az oldalhossz adatok érvényes voltának
-     (validitásának) ellenőrzését esetleg itt, a kivételosztályban
+     ellenőrzését (validációját) esetleg itt, a kivételosztályban
 	 lenne-e célszerű-e elvégezni, vagy inkább a háromszög osztályokban
 
 A főprogram az alábbi négy ``Triangle1`` objektumot készíti el (vagy
