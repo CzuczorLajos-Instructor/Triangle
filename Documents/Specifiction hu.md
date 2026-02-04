@@ -1,32 +1,70 @@
 # Specifikáció
 
-Írj konzolos programot C#-ban az alábbi specifikáció szerint! A Git repó neve, valamint benne az egyetlen IDE projekt neve legyen egyaránt **Triangle**.
+Írj konzolos programot C#-ban az alábbi specifikáció szerint! A Git
+repó neve, valamint benne az egyetlen IDE projekt neve legyen egyaránt
+**Triangle**.
 
 Készítsd el az alábbi osztálydefiníciókat!
 
- - a Triangle1 és a Triangle2 osztályok háromszöget modelleznek. Mindkettőnek egyetlen konstruktora van, ezek a három oldalhosszat kapják meg. Ezekből aztán az osztályok képesek a háromszög kerületének, valamint területének kiszámítására (és publikálására). Maguk az osztályok nem kezelnek hibákat (azaz nincs bennük try utasítás)
+- a ``Triangle1`` és a ``Triangle2`` osztályok egymáshoz hasonlóan
+  háromszöget modelleznek, mégpedig az alábbi jellemzőkkel:
+     
+     - mindkettőnek egyetlen konstruktora van, ezek a három oldal
+       hosszát kapják meg
+
+	 - az osztályok az oldalhosszakból kiszámítják és publikálják a
+	   háromszög kerületét és területét
+	 
+	 - az osztályok úgy őrzik **tárolt adataik konzisztenciáját**, hogy
+	   konstruktoruk és metódusaik kivételt dobnak érvénytelen adatok
+	   bejuttatási kísérlete esetén. (Ezeket természetesen a hívónak
+	   kell lekezelnie.) A dobott kivételek specifikus kivételek, ld.
+	   alább. A következő két esetben beszélünk érvénytelen adatokról:
+
+	   - a megadott oldalhosszak valamelyike nulla vagy negatív
+
+       - a megadott oldalhosszak nem alkotnak háromszöget, azaz nem
+         teljesülnek a háromszög-egyenlőtlenségek
 	
- - a Triangle1 objektumok oldalai a példányosítást követően nem módosíthatók, azaz az objektumok immutábilisak, így maga az osztály is az
+     - a ``Triangle1`` objektumok oldalai a példányosítást követően nem
+       módosíthatók, azaz az objektumok **immutábilisak** (így maga az
+	   osztály is az)
 	
- - a Triangle2 objektumok oldalai a példányosítást követően setter metódusokkal módosíthatóak, azaz az objektumok mutábilisak, így maga az osztály is az
+     - a ``Triangle2`` objektumok oldalai a példányosítást követően
+       setter metódusokkal módosíthatóak, azaz az objektumok
+	   **mutábilisak** (így maga az osztály is az)
 
- - a Main osztály tartalmazza a főprogramot - ld. alább
+ - a ``Program`` osztály tartalmazza a főprogramot, ld. alább
 
- - a TriangleException specifikus kivételosztály az alábbi kétféle hibaeset jelzésére szolgál:
+ - a ``TriangleException`` specifikus kivételtípus szolgál a fent
+   említett két hibaeset jelzésére
+   
+   - gondolkodj el azon, hogy az oldalhossz adatok érvényes voltának
+     (validitásának) ellenőrzését esetleg itt, a kivételosztályban
+	 lenne-e célszerű-e elvégezni, vagy inkább a háromszög osztályokban
 
-	- a három megadott oldalhosszból legalább az egyik nulla vagy negatív
+A főprogram az alábbi négy ``Triangle1`` objektumot készíti el (vagy
+legalábbis próbálja azokat elkészíteni):
 
-	- a megadott hosszúságú szakaszok nem alkotnak háromszöget
-
-A főprogram az alábbi négy Triangle1 objektumot készíti el - vagy legalábbis próbálja azokat elkészíteni:
-
-- egy általános háromszöget
+- egy általános (nem derékszögű) háromszöget
 
 - egy derékszögű háromszöget
 
-- olyan oldalhosszakból próbál háromszöget készíteni, amelyekből legalább egy nulla vagy negatív
+- olyan oldalhosszakból próbál háromszöget készíteni, amelyekből
+  legalább egy nulla vagy negatív
 
-- olyan oldalhosszakból próbál háromszöget készíteni, amelyekből nem szerkeszthető háromszög
+- olyan oldalhosszakból próbál háromszöget készíteni, amelyek nem
+  teljesítik a háromszög-egyenlőtlenségeket
+
+A megírt kód alapján válaszolj az alábbi kérdésekre!
+
+- Hol és miben érhető tetten az **egységbezárás** (*encapsulation*)
+  elve?
+
+- Mi a kapcsolat az egységbezárás és az adatkonzisztencia közt?
+
+- Hogyan célszerű felülírni a ``ToString()`` metódust a háromszög
+  osztályokban, hogy az érdemben egyszerűsítse a főprogramot?
 
 ## Példafuttatás
 
